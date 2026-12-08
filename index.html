@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log masuk | Student Booking</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <main class="app-content page-narrow">
+    <h1>Student Booking</h1>
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-login" aria-selected="true" aria-controls="panel-login">Log masuk</button>
+        <button class="tab" role="tab" id="tab-register" aria-selected="false" aria-controls="panel-register">Daftar</button>
+      </div>
+
+      <div role="tabpanel" id="panel-login">
+        <form data-validate data-next="dashboard.html" novalidate>
+          <div class="form-group">
+            <label for="login-email">Email pelajar</label>
+            <input class="input" id="login-email" name="email" type="email" autocomplete="email">
+            <p class="error-text" role="alert"></p>
+          </div>
+          <div class="form-group">
+            <label for="login-pass">Kata laluan</label>
+            <input class="input" id="login-pass" name="password" type="password" autocomplete="current-password">
+            <p class="error-text" role="alert"></p>
+          </div>
+          <button class="btn btn-block" type="submit">Log masuk</button>
+        </form>
+      </div>
+
+      <div role="tabpanel" id="panel-register" hidden>
+        <form data-validate data-next="dashboard.html" novalidate>
+          <div class="form-group">
+            <label for="reg-name">Nama penuh</label>
+            <input class="input" id="reg-name" name="name" type="text" autocomplete="name">
+            <p class="error-text" role="alert"></p>
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email pelajar</label>
+            <input class="input" id="reg-email" name="email" type="email" autocomplete="email">
+            <p class="error-text" role="alert"></p>
+          </div>
+          <div class="form-group">
+            <label for="reg-pass">Kata laluan</label>
+            <input class="input" id="reg-pass" name="password" type="password" autocomplete="new-password">
+            <p class="error-text" role="alert"></p>
+          </div>
+          <div class="form-group">
+            <label for="reg-confirm">Sahkan kata laluan</label>
+            <input class="input" id="reg-confirm" name="confirm" type="password" autocomplete="new-password">
+            <p class="error-text" role="alert"></p>
+          </div>
+          <button class="btn btn-block" type="submit">Daftar akaun</button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>
