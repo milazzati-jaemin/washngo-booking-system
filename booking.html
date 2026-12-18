@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WashNGo - Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="booking-body">
+  <main class="app booking-page">
+    <section class="booking-panel" aria-label="Booking summary">
+      <div class="booking-machine">
+        <div class="booking-machine-tile" aria-hidden="true">
+          <div class="booking-machine-icon-slot">
+            <img src="assets/booking/machine-available.svg" alt="">
+          </div>
+        </div>
+        <h1 id="machine">W01</h1>
+        <p id="machineStatus">Washing · Available</p>
+      </div>
+
+      <section class="booking-details" aria-labelledby="bookingHeading">
+        <h2 id="bookingHeading">Booking Summary</h2>
+        <div class="booking-row machine-row">
+          <span>Machine</span>
+          <strong id="machineSummary">W01 (Washing)</strong>
+        </div>
+        <div class="booking-row time-row">
+          <span>Time</span>
+          <strong>1:30</strong>
+        </div>
+        <div class="booking-row price-row">
+          <span>Price</span>
+          <strong>RM 5.50</strong>
+        </div>
+
+        <img class="booking-qr" src="assets/booking/booking-qr.png" alt="Booking QR code">
+        <button class="booking-upload" id="uploadReceipt" type="button">Upload Receipt</button>
+        <input id="receiptFile" type="file" accept="image/*,.pdf" hidden>
+        <p class="booking-receipt-status" id="receiptStatus" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <nav class="booking-actions" aria-label="Booking actions">
+        <a class="booking-cancel" href="dashboard.html">Cancel</a>
+        <a class="booking-confirm" id="confirmBooking" href="waiting.html?m=W01">Confirm Booking</a>
+      </nav>
+    </section>
+  </main>
+
+  <script>
+    const requestedMachine = new URLSearchParams(location.search).get("m");
+    const machineName = /^[WD]\d{2}$/i.test(requestedMachine || "")
+      ? requestedMachine.toUpperCase()
+      : "W01";
+    const machineType = machineName.startsWith("D") ? "Drying" : "Washing";
+
+    document.getElementById("machine").textContent = machineName;
+    document.getElementById("machineStatus").textContent = machineType + " · Available";
+    document.getElementById("machineSummary").textContent = machineName + " (" + machineType + ")";
+    document.getElementById("confirmBooking").href =
+      "waiting.html?m=" + encodeURIComponent(machineName);
+
+    const receiptFile = document.getElementById("receiptFile");
+    document.getElementById("uploadReceipt").addEventListener("click", () => receiptFile.click());
+    receiptFile.addEventListener("change", () => {
+      const file = receiptFile.files[0];
+      if (file) {
+        const status = document.getElementById("receiptStatus");
+        status.textContent = "Selected: " + file.name;
+        status.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>
