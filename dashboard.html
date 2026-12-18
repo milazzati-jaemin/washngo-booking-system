@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WashNGo - Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+  <main class="app dashboard-page">
+    <a class="dashboard-back" href="index.html" aria-label="Back">
+      <img src="assets/dashboard/arrow-left.svg" alt="">
+    </a>
+
+    <h1 class="dashboard-title">Time Selection</h1>
+    <label class="dashboard-time-field">
+      <span id="selectedTimeText" aria-hidden="true">13:30</span>
+      <input class="dashboard-time" id="selectedTime" type="time" value="13:30" lang="en-GB" aria-label="Selected time">
+    </label>
+
+    <section class="status-legend" aria-label="Machine status">
+      <div class="legend-item">
+        <img src="assets/dashboard/status-available.svg" alt="">
+        <span>Available</span>
+      </div>
+      <div class="legend-item">
+        <img src="assets/dashboard/status-occupied.svg" alt="">
+        <span>Occupied</span>
+      </div>
+      <div class="legend-item">
+        <img src="assets/dashboard/status-unavailable.svg" alt="">
+        <span>Unavailable</span>
+      </div>
+    </section>
+
+    <section class="machine-section" aria-labelledby="dryer-heading">
+      <h2 id="dryer-heading">Dryer</h2>
+      <div class="machine-grid" id="dryers"></div>
+    </section>
+
+    <section class="machine-section machine-section-washer" aria-labelledby="washer-heading">
+      <h2 id="washer-heading">Washer</h2>
+      <div class="machine-grid" id="washers"></div>
+    </section>
+  </main>
+
+  <script>
+    const statusLabels = {
+      available: "Available",
+      occupied: "Occupied",
+      unavailable: "Unavailable"
+    };
+    const statusIcons = {
+      available: "assets/dashboard/machine-available.svg",
+      occupied: "assets/dashboard/machine-occupied.svg",
+      unavailable: "assets/dashboard/machine-unavailable.svg"
+    };
+    const statusByCode = {
+      a: "available",
+      u: "occupied",
+      b: "unavailable"
+    };
+
+    const selectedTime = document.getElementById("selectedTime");
+    const selectedTimeText = document.getElementById("selectedTimeText");
+    selectedTime.addEventListener("input", () => {
+      selectedTimeText.textContent = selectedTime.value || "--:--";
+    });
+
+    function renderMachines(containerId, prefix, statuses) {
+      const container = document.getElementById(containerId);
+
+      [...statuses].forEach((status, index) => {
+        const machineName = prefix + String(index + 1).padStart(2, "0");
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "machine-card is-" + status;
+        card.disabled = status !== "available";
+        card.setAttribute("aria-label", machineName + ", " + statusLabels[status]);
+
+        const iconTile = document.createElement("span");
+        iconTile.className = "machine-icon-tile";
+        iconTile.setAttribute("aria-hidden", "true");
+
+        const icon = document.createElement("img");
+        icon.src = statusIcons[status];
+        icon.alt = "";
+        iconTile.appendChild(icon);
+
+        const name = document.createElement("b");
+        name.className = "machine-name";
+        name.textContent = machineName;
+
+        const state = document.createElement("small");
+        state.className = "machine-state";
+        state.textContent = statusLabels[status];
+
+        card.append(iconTile, name, state);
+        if (status === "available") {
+          card.addEventListener("click", () => {
+            location.href = "booking.html?m=" + encodeURIComponent(machineName);
+          });
+        }
+        container.appendChild(card);
+      });
+    }
+
+    renderMachines("dryers", "D", [..."uabababaa"].map(code => statusByCode[code]));
+    renderMachines("washers", "W", [..."aaabbbuaa"].map(code => statusByCode[code]));
+  </script>
+</body>
+</html>
