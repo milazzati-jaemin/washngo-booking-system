@@ -1,18 +1,17 @@
 <?php
-// services/bookingLockService.php
-
-function isSlotAvailable($conn, $machine_id, $booking_date, $start_time, $end_time) {
-    $sql = "SELECT booking_id FROM bookings 
-            WHERE machine_id = ? 
-              AND booking_date = ? 
-              AND status IN ('pending', 'confirmed')
-              AND (start_time < ? AND end_time > ?)";
+function isSlotAvailable(PDO $conn, int $machine_id, string $start_time, string $finish_time): bool {
+    $sql = "SELECT booking_id FROM `booking`
+            WHERE machine_id = :machine_id
+              AND status IN ('Pending', 'Confirmed')
+              AND (start_time < :finish_time AND finish_time > :start_time)";
 
     $stmt = $conn->prepare($sql);
-    
-    $stmt->bind_param("isss", $machine_id, $booking_date, $end_time, $start_time);
-        $stmt->execute();
-    $result = $stmt->get_result();
-    return ($result->num_rows === 0);
+    $stmt->execute([
+        ':machine_id'  => $machine_id,
+        ':finish_time' => $finish_time,
+        ':start_time'  => $start_time,
+    ]);
+
+    return $stmt->rowCount() === 0;
 }
 ?>

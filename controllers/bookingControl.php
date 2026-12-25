@@ -3,57 +3,58 @@ require_once "../config/database.php";
 require_once "../services/bookingLockService.php";
 
 $errors = [];
+
 $old = function ($key) {
     return htmlspecialchars($_POST[$key] ?? "");
 };
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $user_id        = (int)($_POST["user_id"] ?? 1); 
-    $machine_id     = (int)($_POST["machine_id"] ?? 0);
-    $booking_date   = trim($_POST["booking_date"] ?? "");
-    $start_time     = trim($_POST["start_time"] ?? "");
-    $end_time       = trim($_POST["end_time"] ?? "");
-    $payment_method = trim($_POST["payment_method"] ?? "qr_pay");
+    $user_id      = (int)($_POST["user_id"] ?? 1);
+    $machine_id   = (int)($_POST["machine_id"] ?? 0);
+    $time_slot    = trim($_POST["time_slot"] ?? "");
+    $start_time   = trim($_POST["start_time"] ?? "");
+    $finish_time  = trim($_POST["finish_time"] ?? "");
+    $receipt_file = trim($_POST["receipt_file"] ?? "");
 
     if ($machine_id <= 0) {
         $errors[] = "Please select a machine.";
     }
-    if (empty($booking_date)) {
-        $errors[] = "Please select a booking date.";
+    if (empty($time_slot) || empty($start_time) || empty($finish_time)) {
+        $errors[] = "Please select a valid time slot.";
+    } elseif ($start_time >= $finish_time) {
+        $errors[] = "Finish time must be after start time.";
     }
-    if (empty($start_time) || empty($end_time)) {
-        $errors[] = "Please select start and end time.";
-    } elseif ($start_time >= $end_time) {
-        $errors[] = "End time must be after start time.";
+    if (empty($receipt_file)) {
+        $errors[] = "Please upload your DuitNow receipt.";
     }
 
     if (empty($errors)) {
-        if (!isSlotAvailable($conn, $machine_id, $booking_date, $start_time, $end_time)) {
-            $errors[] = "Sorry, this machine slot is already booked. Please choose another time.";
+        if (!isSlotAvailable($conn, $machine_id, $start_time, $finish_time)) {
+            $errors[] = "Sorry, this machine slot is already booked.";
         } else {
-            $sql = "INSERT INTO bookings (user_id, machine_id, booking_date, start_time, end_time, status)
-                    VALUES (?, ?, ?, ?, ?, 'pending')";
-            $stmt = $conn->prepare($sql);
-            $stmt->bind_param("iisss", $user_id, $machine_id, $booking_date, $start_time, $end_time);
+            try {
+                $priceStmt = $conn->prepare("SELECT price FROM `machine` WHERE machine_id = :machine_id");
+                $priceStmt->execute([':machine_id' => $machine_id]);
+                $priceRow = $priceStmt->fetch();
+                $amount = $priceRow ? $priceRow["price"] : 5.00;
 
-            if ($stmt->execute()) {
-                $booking_id = $stmt->insert_id;
+                $sql = "INSERT INTO `booking` (user_id, machine_id, time_slot, start_time, finish_time, amount, receipt_file, status)
+                        VALUES (:user_id, :machine_id, :time_slot, :start_time, :finish_time, :amount, :receipt_file, 'Pending')";
+                $stmt = $conn->prepare($sql);
+                $stmt->execute([
+                    ':user_id'      => $user_id,
+                    ':machine_id'   => $machine_id,
+                    ':time_slot'    => $time_slot,
+                    ':start_time'   => $start_time,
+                    ':finish_time'  => $finish_time,
+                    ':amount'       => $amount,
+                    ':receipt_file' => $receipt_file,
+                ]);
 
-                $priceStmt = $conn->prepare("SELECT price_per_session FROM machines WHERE machine_id = ?");
-                $priceStmt->bind_param("i", $machine_id);
-                $priceStmt->execute();
-                $priceRow = $priceStmt->get_result()->fetch_assoc();
-                $amount = $priceRow["price_per_session"] ?? 3.00;
-
-                $paySql = "INSERT INTO payments (booking_id, amount, payment_method, payment_status)
-                           VALUES (?, ?, ?, 'unpaid')";
-                $payStmt = $conn->prepare($paySql);
-                $payStmt->bind_param("ids", $booking_id, $amount, $payment_method);
-                $payStmt->execute();
-
+                $booking_id = $conn->lastInsertId();
                 $success = "Booking successful! Booking ID: #$booking_id (Amount: RM " . number_format($amount, 2) . ")";
-            } else {
-                $errors[] = "Failed to save booking: " . $conn->error;
+            } catch (PDOException $e) {
+                $errors[] = "Failed to save booking: " . $e->getMessage();
             }
         }
     }
