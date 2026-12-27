@@ -29,18 +29,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     if (empty($errors)) {
-        if (!isSlotAvailable($conn, $machine_id, $start_time, $finish_time)) {
+        if (!isSlotAvailable($pdo, $machine_id, $start_time, $finish_time)) {
             $errors[] = "Sorry, this machine slot is already booked.";
         } else {
             try {
-                $priceStmt = $conn->prepare("SELECT price FROM `machine` WHERE machine_id = :machine_id");
+                
+                $priceStmt = $pdo->prepare("SELECT price FROM `machine` WHERE machine_id = :machine_id");
                 $priceStmt->execute([':machine_id' => $machine_id]);
                 $priceRow = $priceStmt->fetch();
                 $amount = $priceRow ? $priceRow["price"] : 5.00;
 
+                
                 $sql = "INSERT INTO `booking` (user_id, machine_id, time_slot, start_time, finish_time, amount, receipt_file, status)
                         VALUES (:user_id, :machine_id, :time_slot, :start_time, :finish_time, :amount, :receipt_file, 'Pending')";
-                $stmt = $conn->prepare($sql);
+                $stmt = $pdo->prepare($sql);
                 $stmt->execute([
                     ':user_id'      => $user_id,
                     ':machine_id'   => $machine_id,
@@ -51,7 +53,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     ':receipt_file' => $receipt_file,
                 ]);
 
-                $booking_id = $conn->lastInsertId();
+                $booking_id = $pdo->lastInsertId();
                 $success = "Booking successful! Booking ID: #$booking_id (Amount: RM " . number_format($amount, 2) . ")";
             } catch (PDOException $e) {
                 $errors[] = "Failed to save booking: " . $e->getMessage();
