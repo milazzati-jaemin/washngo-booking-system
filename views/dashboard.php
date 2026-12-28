@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../../includes/machines.php';
+require __DIR__ . '/../includes/machines.php';
 // if (empty($_SESSION['user'])) { header('Location: login.php'); exit; } // aktifkan bila login siap
 
 $time     = validTime($_GET['time'] ?? null);
