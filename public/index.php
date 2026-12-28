@@ -5,6 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../middleware/AuthMiddleware.php';
+require_once __DIR__ . '/../controllers/AuthController.php';
 
 $page = $_GET['page'] ?? 'home';
 
@@ -17,8 +18,13 @@ switch ($page) {
         require __DIR__ . '/../views/auth/register.php';
         break;
 
+    case 'manager-login':
+        require __DIR__ . '/../views/auth/manager_login.php';
+        break;
+
     case 'logout':
-        require __DIR__ . '/../logout.php';
+        $auth = new AuthController($pdo);
+        $auth->logout();
         break;
 
     case 'student-dashboard':

@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
   <meta charset="UTF-8">
   <title>WashNGo - Login</title>
-  <link rel="stylesheet" href="/washngo/assets/css/auth.css">
+  <link rel="stylesheet" href="/washngo-booking-system/assets/css/auth.css">
 </head>
 <body>
   <nav class="topbar">

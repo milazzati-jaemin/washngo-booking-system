@@ -14,14 +14,12 @@ class AuthController {
         }
 
         $username = trim($input['username'] ?? '');
-        $code     = trim($input['code'] ?? ''); // Matric no.
         $password = $input['password'] ?? '';
 
-        if ($username === '' || $code === '' || strlen($password) < 6) {
-            return ['ok' => false, 'message' => 'Fill all fields (password min 6 chars).'];
+        if ($username === '' || strlen($password) < 6) {
+            return ['ok' => false, 'message' => 'Enter a username and password (min 6 chars).'];
         }
 
-        // Check duplicate username
         $check = $this->pdo->prepare('SELECT user_id FROM users WHERE username = :username LIMIT 1');
         $check->execute([':username' => $username]);
         if ($check->fetch()) {
@@ -31,12 +29,11 @@ class AuthController {
         $hash = password_hash($password, PASSWORD_DEFAULT);
 
         $stmt = $this->pdo->prepare('
-            INSERT INTO users (username, code, role, password)
-            VALUES (:username, :code, :role, :password)
+            INSERT INTO users (username, role, password)
+            VALUES (:username, :role, :password)
         ');
         $stmt->execute([
             ':username' => $username,
-            ':code'     => $code,
             ':role'     => 'Student',
             ':password' => $hash,
         ]);
@@ -44,7 +41,7 @@ class AuthController {
         return ['ok' => true, 'message' => 'Account created. You can log in now.'];
     }
 
-    public function login(array $input): array {
+    public function login(array $input, string $expectedRole = 'Student'): array {
         if (!verify_csrf($input['csrf_token'] ?? null)) {
             return ['ok' => false, 'message' => 'Invalid form token. Please refresh.'];
         }
@@ -65,6 +62,10 @@ class AuthController {
             return ['ok' => false, 'message' => 'Wrong username or password.'];
         }
 
+        if ($user['role'] !== $expectedRole) {
+            return ['ok' => false, 'message' => 'Please use the right sign-in page for your role.'];
+        }
+
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
@@ -75,8 +76,8 @@ class AuthController {
         $_SESSION['role']     = $user['role'];
 
         $redirect = ($user['role'] === 'Laundry Manager')
-            ? '/washngo/views/manager/dashboard.php'
-            : '/washngo/views/student/dashboard.php';
+            ? '/washngo/public/index.php?page=manager-dashboard'
+            : '/washngo/public/index.php?page=student-dashboard';
 
         return ['ok' => true, 'redirect' => $redirect];
     }
@@ -87,7 +88,7 @@ class AuthController {
         }
         $_SESSION = [];
         session_destroy();
-        header('Location: /washngo/views/auth/login.php');
+        header('Location: /washngo/public/index.php?page=login');
         exit;
     }
 }
