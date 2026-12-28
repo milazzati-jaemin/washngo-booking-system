@@ -5,7 +5,7 @@ class AuthMiddleware {
             session_start();
         }
         if (empty($_SESSION['user_id'])) {
-            header('Location: /washngo/views/auth/login.php');
+            header('Location: /washngo/public/index.php?page=login');
             exit;
         }
     }

@@ -1,0 +1,318 @@
+:root {
+  --color-background: #ffffff;
+  --color-foreground: #09090b;
+  --color-muted: #f4f4f5;
+  --color-muted-soft: #fafafa;
+  --color-muted-foreground: #71717a;
+  --color-subtle-foreground: #52525b;
+  --color-border: #e4e4e7;
+  --color-input-border: #d4d4d8;
+  --color-primary: #18181b;
+  --color-primary-foreground: #fafafa;
+  --color-accent: #f4f4f5;
+  --color-placeholder: #e4e4e7;
+  --color-placeholder-foreground: #71717a;
+  --color-info-background: #eff6ff;
+  --color-info-border: #bfdbfe;
+  --color-media: #18181b;
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --padding-section-tablet: 48px 32px;
+  --padding-section-mobile: 32px 16px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 999px;
+  --border-default: 1px solid #e4e4e7;
+  --border-input: 1px solid #d4d4d8;
+  --border-info: 1px solid #bfdbfe;
+  --border-placeholder-dashed: 1px dashed #e4e4e7;
+  --font-family-sans: 'Inter', sans-serif;
+  --font-family-heading: 'Inter', sans-serif;
+  --font-size-heading-1: 56px;
+  --font-size-heading-2: 40px;
+  --font-size-heading-3: 24px;
+  --font-size-heading-4: 20px;
+  --font-size-heading-5: 18px;
+  --font-size-body: 16px;
+  --font-size-label: 14px;
+  --font-size-small: 12px;
+  --font-size-lead: 20px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-normal: normal;
+}
+
+.register-frame-student-sign00,
+.register-frame9d {
+  margin: var(--space-0);
+  padding: var(--space-0);
+  box-sizing: border-box;
+}
+
+.register-frame9d {
+  width: 100%;
+  max-width: 592px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 2px;
+  min-height: 1074px;
+  background-color: #444;
+}
+
+.register-frame-student-sign00 {
+  width: 402px;
+  overflow: hidden;
+  max-width: 100%;
+  min-height: 874px;
+  flex-shrink: 0;
+  background-color: #caf0f8;
+}
+
+.register-text-wash-n5u1 {
+  width: 100%;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  max-width: 284px;
+  border: 1px solid #fff;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, .25);
+  min-height: 85px;
+  text-align: center;
+}
+
+.register-text-wash-n5u2 {
+  color: #0077b6;
+  font-size: 48px;
+  font-style: normal;
+  margin: 0;
+  text-align: center;
+  font-family: "MuseoModerno", sans-serif;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+}
+
+.register-frame-gv {
+  width: 278px;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, .25);
+  min-height: 217px;
+  height: auto;
+  background-color: var(--color-background);
+  margin: var(--space-0);
+  padding: 16px;
+  overflow: hidden;
+  max-width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.register-frame-mp,
+.register-frame-rw {
+  width: 205px;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, .25);
+  min-height: 34px;
+  height: auto;
+  background-color: #ade8f4;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  overflow: hidden;
+  max-width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.register-frame-xq {
+  display: none;
+}
+
+.register-text-username-qq1,
+.register-text-password-fp1 {
+  width: 100%;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  max-width: 108px;
+  min-height: 24px;
+  text-align: center;
+}
+
+.register-text-username-qq2,
+.register-text-password-fp2 {
+  color: #000;
+  font-size: 15px;
+  font-style: normal;
+  margin: 0;
+  text-align: center;
+  font-family: "MuseoModerno", sans-serif;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+}
+
+.register-frame-cs,
+.register-text-signup1r1 {
+  margin: var(--space-0);
+  padding: var(--space-0);
+  min-height: 26px;
+}
+
+.register-frame-cs {
+  width: 87px;
+  cursor: pointer;
+  overflow: hidden;
+  max-width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  background-color: rgba(129, 208, 224, .64);
+}
+
+.register-text-signup1r1 {
+  width: 100%;
+  max-width: 73px;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, .25);
+  text-align: center;
+}
+
+.register-text-signup1r2 {
+  color: #000;
+  font-size: 15px;
+  font-style: normal;
+  margin: 0;
+  text-align: center;
+  font-family: "MuseoModerno", sans-serif;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+}
+
+.register-image-bubble-removebg-yu {
+  width: 142px;
+  height: auto;
+  margin: 0;
+  display: block;
+  padding: var(--space-0);
+  max-width: 100%;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, .25);
+  box-sizing: border-box;
+  object-fit: cover;
+  flex-shrink: 0;
+  aspect-ratio: 150 / 115;
+}
+
+.register-text-signup-nt1 {
+  width: auto;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  text-align: center;
+}
+
+.register-text-signup-nt2 {
+  color: #000;
+  font-size: var(--font-size-heading-4);
+  font-style: normal;
+  margin: 0;
+  text-align: center;
+  font-family: "MuseoModerno", sans-serif;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+}
+
+.register-text-manager-sign-zh1,
+.register-text-login3q1 {
+  width: 100%;
+  cursor: pointer;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  max-width: 128px;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, .25);
+  min-height: 26px;
+  text-align: center;
+}
+
+.register-text-manager-sign-zh2,
+.register-text-login3q2 {
+  color: #000;
+  font-size: 15px;
+  font-style: normal;
+  margin: 0;
+  text-align: center;
+  font-family: "MuseoModerno", sans-serif;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+}
+
+.register-image-laundry-removebg-sj {
+  width: 297px;
+  height: auto;
+  margin: 0;
+  display: block;
+  padding: var(--space-0);
+  max-width: 100%;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, .25);
+  box-sizing: border-box;
+  object-fit: cover;
+  flex-shrink: 0;
+  aspect-ratio: 297 / 297;
+}
+
+.auth-feedback {
+  margin: 12px auto;
+  padding: 10px 12px;
+  max-width: 278px;
+  border-radius: 6px;
+  font-family: "MuseoModerno", sans-serif;
+  font-size: 13px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #0077b6;
+  color: #09090b;
+}
+
+.auth-input {
+  width: 100%;
+  min-height: 34px;
+  border: 0;
+  background: transparent;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  font-family: "MuseoModerno", sans-serif;
+  font-size: 14px;
+  color: #09090b;
+  outline: none;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  min-height: 26px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: "MuseoModerno", sans-serif;
+  font-size: 15px;
+  color: #000;
+}
