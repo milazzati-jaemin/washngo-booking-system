@@ -316,3 +316,64 @@
   font-size: 15px;
   color: #000;
 }
+
+/* ===== MOBILE DEFAULT (phones ~360px - 767px) ===== */
+.register-frame9d {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px;
+}
+
+.register-frame-student-sign00 {
+  width: 100%;
+  max-width: 402px;
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 16px;
+}
+
+.register-frame-gv {
+  width: 100%;
+  max-width: 278px;
+}
+
+.register-frame-mp,
+.register-frame-rw {
+  width: 100%;
+}
+
+/* ===== DESKTOP (laptops/tablets 768px and up) ===== */
+@media (min-width: 768px) {
+  .register-frame9d {
+    align-items: center;
+    padding: 40px;
+  }
+
+  .register-frame-student-sign00 {
+    max-width: 900px;
+    border-radius: 16px;
+    padding: 40px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .register-frame-gv {
+    max-width: 380px;
+    justify-self: center;
+  }
+
+  .register-image-laundry-removebg-sj {
+    width: 100%;
+    max-width: 360px;
+    justify-self: center;
+  }
+}
